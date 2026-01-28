@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_main">#0091FF</color>
+    <color name="purple_gradient">#4A3AFF</color>
+    <color name="gray_item">#C0B7B7</color>
+
+    <color name="my_black">#000000</color>
+    <color name="my_white">#FFFFFF</color>
+
+    <color name="bg_gray_input">#F3F3F3</color>
+</resources>

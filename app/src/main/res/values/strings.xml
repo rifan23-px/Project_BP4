@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Project BP4</string>
+
+    <string name="hint_username">Masukkan username</string>
+    <string name="hint_password">Masukkan password</string>
+    <string name="btn_masuk">MASUK</string>
+    <string name="txt_belum_punya_akun">Belum punya akun? </string>
+    <string name="btn_daftar">Daftar Sekarang</string>
+
+    <string name="title_jadwal">JADWAL OLAHRAGA</string>
+    <string name="label_notifikasi">Aktifkan Notifikasi</string>
+    <string name="label_aktivitas">Aktivitas Hari Ini</string>
+    <string name="btn_lihat_semua">Lihat Semua</string>
+    <string name="desc_tambah">Tambah Jadwal</string>
+
+    <string name="title_tambah">TAMBAH JADWAL</string>
+    <string name="title_edit">EDIT JADWAL</string>
+    <string name="label_nama_olahraga">Nama Olahraga</string>
+    <string name="label_waktu">Waktu / Jam</string>
+    <string name="btn_simpan">SIMPAN JADWAL</string>
+
+    <string name="desc_back">Kembali</string>
+    <string name="desc_profile">Profil Pengguna</string>
+    <string name="desc_delete">Hapus Jadwal</string>
+</resources>
