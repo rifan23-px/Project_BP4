@@ -17,6 +17,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var dbHelper: DatabaseHelper
     private lateinit var rvJadwal: RecyclerView
+    private lateinit var jadwalAdapter: JadwalAdapter
     private var currentUsername: String? = null
     private var selectedDate: String = ""
 
@@ -41,6 +42,19 @@ class MainActivity : AppCompatActivity() {
         // 2. Inisialisasi View berdasarkan ID di XML
         rvJadwal = findViewById(R.id.rvJadwal)
         rvJadwal.layoutManager = LinearLayoutManager(this)
+
+        // Setup adapter dengan click listener untuk edit
+        jadwalAdapter = JadwalAdapter(emptyList()) { jadwal ->
+            // Ketika tombol edit diklik, pindah ke EditJadwalActivity
+            val intent = Intent(this, EditJadwalActivity::class.java)
+            intent.putExtra("USER_SESSION", currentUsername)
+            intent.putExtra("ID_JADWAL", jadwal.id)
+            intent.putExtra("NAMA_OLAHRAGA", jadwal.namaOlahraga)
+            intent.putExtra("TANGGAL", jadwal.tanggal)
+            intent.putExtra("WAKTU", jadwal.waktu)
+            startActivityForResult(intent, 101)
+        }
+        rvJadwal.adapter = jadwalAdapter
 
         val calendarMain = findViewById<CalendarView>(R.id.calendarMain)
         val btnProfile = findViewById<ImageView>(R.id.btnProfile)
@@ -93,20 +107,40 @@ class MainActivity : AppCompatActivity() {
             dbHelper.getAllJadwalUser(currentUsername!!)
         }
 
-        if (cursor != null && cursor.count > 0) {
-            // Berhasil mengambil data
-            Toast.makeText(this, "Ditemukan ${cursor.count} aktivitas", Toast.LENGTH_SHORT).show()
+        val listJadwal = mutableListOf<Jadwal>()
 
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                val id = cursor.getInt(cursor.getColumnIndexOrThrow("id"))
+                val nama = cursor.getString(cursor.getColumnIndexOrThrow("nama"))
+                val tgl = cursor.getString(cursor.getColumnIndexOrThrow("tanggal"))
+                val waktu = cursor.getString(cursor.getColumnIndexOrThrow("waktu"))
+                val owner = cursor.getString(cursor.getColumnIndexOrThrow("username_owner"))
+
+                listJadwal.add(Jadwal(id, nama, tgl, waktu, owner))
+            } while (cursor.moveToNext())
+
+            cursor.close()
+
+            // Update adapter dengan data baru
+            jadwalAdapter.updateData(listJadwal)
+            Toast.makeText(this, "Ditemukan ${listJadwal.size} aktivitas", Toast.LENGTH_SHORT).show()
         } else {
             // Data kosong
-            Toast.makeText(this, "Tidak ada jadwal untuk $tanggal", Toast.LENGTH_SHORT).show()
+            jadwalAdapter.updateData(emptyList())
+            val pesan = if (tanggal != null) {
+                "Tidak ada jadwal untuk $tanggal"
+            } else {
+                "Belum ada jadwal"
+            }
+            Toast.makeText(this, pesan, Toast.LENGTH_SHORT).show()
         }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 100 && resultCode == RESULT_OK) {
-            muatDataJadwal(selectedDate) // Refresh data setelah input
+        if ((requestCode == 100 || requestCode == 101) && resultCode == RESULT_OK) {
+            muatDataJadwal(selectedDate) // Refresh data setelah input atau edit
         }
     }
 }

@@ -22,4 +22,5 @@
     <string name="desc_back">Kembali</string>
     <string name="desc_profile">Profil Pengguna</string>
     <string name="desc_delete">Hapus Jadwal</string>
+    <string name="jadwal_pukul">Jadwal pukul %s</string>
 </resources>
