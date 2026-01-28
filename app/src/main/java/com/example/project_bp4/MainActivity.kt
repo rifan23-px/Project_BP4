@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
 
         // 4. Navigasi ke Profil
         btnProfile.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, ProfileActivity::class.java)
             intent.putExtra("USER_SESSION", currentUsername)
             startActivity(intent)
         }
