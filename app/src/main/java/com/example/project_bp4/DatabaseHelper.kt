@@ -111,6 +111,25 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
         return db.rawQuery("SELECT * FROM $TABLE_JADWAL WHERE $COL_OWNER = ? ORDER BY $COL_ID_JADWAL DESC", arrayOf(owner))
     }
 
+    // Ambil Jadwal by ID (Untuk notifikasi)
+    fun getJadwalById(id: Int): Jadwal? {
+        val db = this.readableDatabase
+        val cursor = db.rawQuery("SELECT * FROM $TABLE_JADWAL WHERE $COL_ID_JADWAL = ?", arrayOf(id.toString()))
+
+        var jadwal: Jadwal? = null
+        if (cursor.moveToFirst()) {
+            jadwal = Jadwal(
+                id = cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID_JADWAL)),
+                namaOlahraga = cursor.getString(cursor.getColumnIndexOrThrow(COL_NAMA_OLAHRAGA)),
+                tanggal = cursor.getString(cursor.getColumnIndexOrThrow(COL_TANGGAL)),
+                waktu = cursor.getString(cursor.getColumnIndexOrThrow(COL_WAKTU)),
+                owner = cursor.getString(cursor.getColumnIndexOrThrow(COL_OWNER))
+            )
+        }
+        cursor.close()
+        return jadwal
+    }
+
     // Update/Edit Jadwal
     fun updateJadwal(id: Int, nama: String, tgl: String, jam: String): Int {
         val db = this.writableDatabase

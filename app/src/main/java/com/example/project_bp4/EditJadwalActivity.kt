@@ -80,7 +80,15 @@ class EditJadwalActivity : AppCompatActivity() {
                     // Semua validasi OK, lakukan update
                     val hasil = dbHelper.updateJadwal(idJadwal, namaBaru, tanggalTerpilih, jamBaru)
                     if (hasil > 0) {
-                        Toast.makeText(this, "Jadwal berhasil diperbarui!", Toast.LENGTH_SHORT).show()
+                        // Cancel notifikasi lama dan schedule yang baru
+                        AlarmScheduler.cancelNotification(this, idJadwal)
+
+                        val jadwalUpdated = dbHelper.getJadwalById(idJadwal)
+                        if (jadwalUpdated != null) {
+                            AlarmScheduler.scheduleNotification(this, jadwalUpdated, 0)
+                        }
+
+                        Toast.makeText(this, "Jadwal berhasil diperbarui! Notifikasi telah dijadwal ulang.", Toast.LENGTH_SHORT).show()
                         setResult(RESULT_OK)
                         finish()
                     } else {
@@ -96,9 +104,12 @@ class EditJadwalActivity : AppCompatActivity() {
                 .setTitle("Hapus Jadwal")
                 .setMessage("Apakah Anda yakin ingin menghapus jadwal ini?")
                 .setPositiveButton("Hapus") { _, _ ->
+                    // Cancel notifikasi sebelum menghapus
+                    AlarmScheduler.cancelNotification(this, idJadwal)
+
                     val hasil = dbHelper.hapusJadwal(idJadwal)
                     if (hasil > 0) {
-                        Toast.makeText(this, "Jadwal berhasil dihapus", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Jadwal dan notifikasi berhasil dihapus", Toast.LENGTH_SHORT).show()
                         setResult(RESULT_OK)
                         finish()
                     } else {

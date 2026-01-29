@@ -85,7 +85,14 @@ class TambahJadwalActivity : AppCompatActivity() {
                     )
 
                     if (hasil != -1L) {
-                        Toast.makeText(this, "Jadwal berhasil disimpan!", Toast.LENGTH_SHORT).show()
+                        // Ambil jadwal yang baru ditambahkan untuk scheduling notifikasi
+                        val jadwalBaru = dbHelper.getJadwalById(hasil.toInt())
+                        if (jadwalBaru != null) {
+                            // Schedule notifikasi tepat pada waktu jadwal
+                            AlarmScheduler.scheduleNotification(this, jadwalBaru, 0)
+                        }
+
+                        Toast.makeText(this, "Jadwal berhasil disimpan! Notifikasi akan muncul tepat pada waktu jadwal.", Toast.LENGTH_SHORT).show()
                         setResult(RESULT_OK)
                         finish()
                     } else {
